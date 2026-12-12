@@ -26,6 +26,12 @@
             "url": "https://packages.drupal.org/8"
         }
     },
+    "funding": [
+        {
+            "type": "other",
+            "url": "https://webship.co/sponsor"
+        }
+    ],
     "require": {
         "composer/installers": "^2.3",
         "cweagans/composer-patches": "~2.0",
