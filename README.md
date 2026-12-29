@@ -77,7 +77,7 @@ The template installs the latest Drupal 11 by default. It also allows Drupal 12,
 which needs PHP 8.5, the PHP version of the template's DDEV configuration. To try it:
 
 ```shell
-ddev composer require --no-update drupal/core-recommended:^12 drupal/search:^1
+ddev composer require --no-update drupal/core:^12 drupal/search:^1
 ddev composer update -W
 ```
 

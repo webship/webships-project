@@ -54,7 +54,7 @@ project:
       - SITE_TEMPLATE: webapi_starter
         ENABLED_EXTENSION: webapi
   script:
-    - composer require --no-update "drupal/core-recommended:$DRUPAL_CORE"
+    - composer require --no-update "drupal/core:$DRUPAL_CORE"
     - composer update --with-all-dependencies
     # Swagger UI is installed once, in the folder the API documentation loads.
     - test "$(composer show --name-only | grep -c swagger-ui)" -eq 1
