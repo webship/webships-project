@@ -15,8 +15,8 @@ include:
       - '/includes/include.drupalci.workflows.yml'
 
 variables:
-  _TARGET_PHP: '8.5'
-  DRUPAL_CORE: '11.4.x-dev'
+  _TARGET_PHP: '8.6'
+  DRUPAL_CORE: '~11.5.0'
   COMPOSER_NO_INTERACTION: '1'
 
 default:
@@ -34,7 +34,7 @@ composer validate:
     # The Webship packages use exact x-dev versions on purpose, so no --strict.
     - composer validate
 
-# Build the project from this branch, on Drupal 11.4, and install Drupal.
+# Build the project from this branch, on Drupal 11.5, and install Drupal.
 project:
   stage: test
   needs: []
@@ -54,6 +54,8 @@ project:
       - SITE_TEMPLATE: webapi_starter
         ENABLED_EXTENSION: webapi
   script:
+    # Clone the Composer plugins of cweagans from git: their GitHub API downloads hit the rate limit of the runners.
+    - composer config --global preferred-install.cweagans/* source
     - composer require --no-update "drupal/core:$DRUPAL_CORE"
     - composer update --with-all-dependencies
     # Swagger UI is installed once, in the folder the API documentation loads.
@@ -70,17 +72,15 @@ project:
     # The API answers, and stays read-only.
     - $DRUSH config:get jsonapi.settings read_only
 
-# Drupal 12 (beta) on PHP 8.5, with the lenient plugin. Allowed to fail while
-# Drupal 12 is a beta and contributed modules catch up.
+# Drupal 12 on PHP 8.6, with the lenient plugin.
 project (Drupal 12):
   extends: project
-  allow_failure: true
   variables:
-    _TARGET_PHP: '8.5'
     DRUPAL_CORE: '^12'
   # Install the Drupal 11 default first, so the lenient plugin is active when
   # Composer resolves Drupal 12 (the README's upgrade path).
   before_script:
+    - composer config --global preferred-install.cweagans/* source
     - composer install
     # Search left core in Drupal 12: Webships Starter needs the contrib module.
     - composer require --no-update drupal/search:^1

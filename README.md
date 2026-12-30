@@ -21,7 +21,7 @@ end.
 ## Create a project
 
 Composer runs inside DDEV, so nothing is needed on your machine but DDEV itself:
-DDEV 1.25 or newer, for PHP 8.5 (DDEV 1.24 does not offer it).
+DDEV 1.25.6 or newer, for PHP 8.6.
 
 ```shell
 mkdir my-api && cd my-api
@@ -31,7 +31,7 @@ ddev composer create-project drupal/webships_project:~12.0
 ddev restart
 ```
 
-`ddev restart` picks up the `.ddev/config.yaml` the template ships (PHP 8.5,
+`ddev restart` picks up the `.ddev/config.yaml` the template ships (PHP 8.6,
 Node.js 24, MariaDB 10.11), which lands in the project during
 `ddev composer create-project` and replaces the one `ddev config` wrote. The
 project name is not in that file: DDEV takes it from the directory, so the site
@@ -66,15 +66,16 @@ The path is relative to the Drupal root. Use `webships_starter` or `webapi_start
 
 ## What is inside
 
-- Drupal core 11.4. Drupal 12 (beta, PHP 8.5) is allowed too; see below.
+- Drupal core 11.5, or Drupal 12; see below.
 - [Web API](https://www.drupal.org/project/webapi): JSON:API from `/api`,
   read-only, with OAuth 2.0 and consumers.
 - OpenAPI documents for JSON:API and REST, rendered with Swagger UI.
 
-## Drupal 12 (beta)
+## Drupal 12
 
-The template installs the latest Drupal 11 by default. It also allows Drupal 12,
-which needs PHP 8.5, the PHP version of the template's DDEV configuration. To try it:
+The template installs the latest Drupal 11 first: the lenient plugin, which lets in the
+contributed modules without a Drupal 12 release yet, works only once it is installed.
+Then upgrade to Drupal 12 (PHP 8.5 or newer; the template's DDEV configuration runs PHP 8.6):
 
 ```shell
 ddev composer require --no-update drupal/core:^12 drupal/search:^1
@@ -85,8 +86,8 @@ Search left Drupal core in Drupal 12; Webships Starter uses it, so the contrib
 `drupal/search` module comes with the upgrade.
 
 Contributed modules that don't declare Drupal 12 support yet are allowed by the
-`mglaman/composer-drupal-lenient` plugin (`extra.drupal-lenient.allowed-list`).
-Some of them still fail on Drupal 12.
+`mglaman/composer-drupal-lenient` plugin (`extra.drupal-lenient.allowed-list`),
+and `webship/patches` patches them.
 
 ## Write operations
 
